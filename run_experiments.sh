@@ -28,5 +28,3 @@ if [[ $STAGE == simclr || $STAGE == all ]]; then
     done
   done
 fi
-
-python make_report_assets.py

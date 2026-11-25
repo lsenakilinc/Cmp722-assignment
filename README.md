@@ -12,7 +12,6 @@ using 100% and 10% of the labeled training images (3 seeds each). Metrics: accur
 | `common.py` | data loading, GPU augmentations, ResNet-18 builder, metrics, k-NN monitor |
 | `pretrain_simclr.py` | SimCLR pretraining (NT-Xent loss, resumable checkpoints) |
 | `train_classifier.py` | baseline / fine-tuning / linear-probe training and evaluation |
-| `make_report_assets.py` | builds the results table and figures from `results/*.json` |
 | `run_experiments.sh` | runs every experiment |
 
 ## Setup
@@ -31,9 +30,8 @@ python train_classifier.py --init scratch
 python train_classifier.py --init imagenet
 python train_classifier.py --init checkpoints/simclr_backbone.pt
 python train_classifier.py --init checkpoints/simclr_backbone.pt --protocol linear --label_frac 0.1
-python make_report_assets.py
 ```
-Results are written to `results/` and figures to `figures/`.
+Results (accuracy, macro-F1, per-class F1, confusion matrix) are written to `results/` as JSON.
 
 ## Implementation notes
 * Images stay in RAM as uint8; all augmentations (random resized crop, flip, colour jitter, grayscale,
