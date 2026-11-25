@@ -4,3 +4,5 @@ logs/
 report/
 __pycache__/
 *.pyc
+figures/
+results/

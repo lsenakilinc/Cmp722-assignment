@@ -130,6 +130,28 @@ def fig_learning_curves(runs):
     plt.close(fig)
 
 
+def fig_lp_vs_ft(runs, frac=0.1):
+    """Linear probe (dashed) vs fine-tuning (solid) test accuracy for the two pretrained models."""
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.55), sharey=True)
+    for ax, m in zip(axes, ["simclr", "imagenet"]):
+        for proto, ls in [("finetune", "-"), ("linear", "--")]:
+            rs = runs.get((m, proto, frac))
+            if not rs:
+                continue
+            ep = [h["epoch"] for h in rs[0]["history"] if "test_acc" in h]
+            acc = np.array([[h["test_acc"] * 100 for h in r["history"] if "test_acc" in h] for r in rs])
+            ax.plot(ep, acc.mean(0), color=COLOR[m], linestyle=ls, label="FT" if proto == "finetune" else "LP")
+            if len(rs) > 1:
+                ax.fill_between(ep, acc.min(0), acc.max(0), color=COLOR[m], alpha=0.12, linewidth=0)
+        ax.set(xlabel="Epoch", title=f"{SHORT[m]}, {frac:.0%} labels", ylim=(60, 90))
+        ax.set_xticks([0, 50, 100])
+        ax.legend(loc="lower right", handlelength=1.8)
+    axes[0].set_ylabel("Test accuracy (%)")
+    fig.tight_layout(w_pad=1.0)
+    fig.savefig(os.path.join(FIG, "lp_vs_ft.png"))
+    plt.close(fig)
+
+
 def fig_per_class_f1(runs):
     rs_all = {m: runs.get((m, "finetune", 1.0)) for m in METHODS}
     rs_all = {m: r for m, r in rs_all.items() if r}
@@ -189,6 +211,7 @@ if __name__ == "__main__":
     results_table(runs)
     fig_simclr_pretrain()
     fig_learning_curves(runs)
+    fig_lp_vs_ft(runs)
     fig_per_class_f1(runs)
     fig_confusion(runs)
     print("Figures written to", FIG)
