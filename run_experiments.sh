@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Reproduces every number in the report.  Usage:  bash run_experiments.sh [baselines|simclr|all]
 set -e
 cd "$(dirname "$0")"
 mkdir -p logs

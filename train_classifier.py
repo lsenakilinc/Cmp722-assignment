@@ -1,12 +1,3 @@
-"""Supervised training on the 5,000 labeled STL-10 images, evaluated on the 8,000 test images.
-
-Experiments (same ResNet-18 architecture and schedule in all of them):
-    python train_classifier.py --init scratch                              # baseline
-    python train_classifier.py --init imagenet                             # ImageNet fine-tune
-    python train_classifier.py --init checkpoints/simclr_backbone.pt       # SimCLR fine-tune
-    add  --protocol linear  to freeze the backbone and train only the linear head (linear probe)
-    add  --label_frac 0.1   to use only 10% of the labels (label-efficiency study)
-"""
 import argparse
 import os
 import time

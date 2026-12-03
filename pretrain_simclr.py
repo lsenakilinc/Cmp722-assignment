@@ -1,9 +1,3 @@
-"""SimCLR self-supervised pretraining of ResNet-18 on the STL-10 unlabeled split (100k images).
-
-Usage:
-    python pretrain_simclr.py --epochs 100            # full run (resumes automatically)
-    python pretrain_simclr.py --epochs 1 --max_steps 50 --tag timing   # quick timing test
-"""
 import argparse
 import math
 import os

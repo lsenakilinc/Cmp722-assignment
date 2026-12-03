@@ -1,8 +1,3 @@
-"""Shared utilities: STL-10 loading, GPU augmentations, ResNet-18 builder, metrics.
-
-All images are kept in RAM as uint8 tensors (N, 3, 96, 96). Batches are moved to the
-GPU and augmented there, which avoids slow multi-process DataLoaders on Windows.
-"""
 import json
 import math
 import os
